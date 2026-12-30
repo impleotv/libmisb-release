@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" role="img" aria-labelledby="title description">
+  <title id="title">Complete packet decoding and PES payload accumulation</title>
+  <desc id="description">A packet call decodes the key, BER length, and value of packet A together. A stream stores the start of A from chunk 1. When chunk 2 supplies the end of A and the start of B, it decodes A and keeps the bytes of B.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#426579"/>
+    </marker>
+  </defs>
+  <rect width="480" height="360" rx="13" fill="#edf3f6"/>
+  <g font-family="Segoe UI, system-ui, sans-serif" fill="#163446">
+    <rect x="12" y="12" width="456" height="122" rx="9" fill="#fff"/>
+    <text x="28" y="40" font-size="22" font-weight="700">Complete KLV packet</text>
+    <rect x="28" y="53" width="424" height="37" rx="5" fill="#d9edef" stroke="#78aeb2"/>
+    <path d="M101 53v37 M221 53v37" fill="none" stroke="#78aeb2"/>
+    <g font-size="18" font-weight="600" text-anchor="middle">
+      <text x="64.5" y="78">Key</text>
+      <text x="161" y="78">BER length</text>
+      <text x="336.5" y="78">Value</text>
+    </g>
+    <text x="240" y="117" font-size="18" text-anchor="middle">Decode packet A in one call</text>
+
+    <rect x="12" y="146" width="456" height="202" rx="9" fill="#fff"/>
+    <text x="28" y="176" font-size="22" font-weight="700">Demuxed PES payload chunks</text>
+    <g font-size="18">
+      <text x="28" y="217" font-weight="600">Chunk 1</text>
+      <rect x="116" y="193" width="336" height="35" rx="5" fill="#d9edef" stroke="#78aeb2"/>
+      <text x="284" y="217" text-anchor="middle">Start of A</text>
+      <text x="116" y="251">Buffer A until more bytes arrive</text>
+
+      <text x="28" y="288" font-weight="600">Chunk 2</text>
+      <rect x="116" y="264" width="165" height="35" rx="5" fill="#d9edef" stroke="#78aeb2"/>
+      <rect x="287" y="264" width="165" height="35" rx="5" fill="#e5ebfa" stroke="#97a8d1"/>
+      <g text-anchor="middle">
+        <text x="198.5" y="288">End of A</text>
+        <text x="369.5" y="288">Start of B</text>
+        <text x="198.5" y="336" font-weight="700">Decode A</text>
+        <text x="369.5" y="336" font-weight="700">Buffer B</text>
+      </g>
+    </g>
+    <g fill="none" stroke="#426579" stroke-width="1.5" marker-end="url(#arrow)">
+      <path d="M198.5 302v13"/>
+      <path d="M369.5 302v13"/>
+    </g>
+  </g>
+</svg>
